@@ -1,0 +1,18 @@
+# Local PostgreSQL for development.
+# Start: npm run db:up   Stop: npm run db:down   Wipe data: docker compose down -v
+services:
+  db:
+    image: postgres:17
+    container_name: running-group-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: running_group
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
